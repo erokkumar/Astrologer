@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login | Astro App</title>
+
+    <!-- Google Identity Services -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <style>
+        body { font-family: Arial; padding: 30px; }
+        #googleBtn { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<h2>Login</h2>
+
+<!-- Local Login Form -->
+<form action="/auth/login" method="post">
+    <input name="email" type="email" placeholder="Email" required><br><br>
+    <input name="password" type="password" placeholder="Password" required><br><br>
+    <button type="submit">Login</button>
+</form>
+
+<hr>
+
+<h3>OR</h3>
+
+<!-- GOOGLE POPUP BUTTON → THIS IS CORRECT METHOD -->
+<div id="googleBtn"></div>
+
+<script>
+    function handleCredentialResponse(response) {
+        console.log("Google Token =>", response.credential);
+
+        fetch("/auth/oauth/google", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ idToken: response.credential })
+        })
+        .then(res => res.json())
+        .then(data => {
+            console.log("Response =>", data);
+
+            if (data.ok) {
+                // Save JWT
+                localStorage.setItem("token", data.token);
+
+                // Redirect based on DOB
+                localStorage.setItem("token", data.token);
+                window.location.href = "/dashboard";
+
+            } else {
+                alert("Google Login Failed");
+            }
+        })
+        .catch(err => console.error("Error:", err));
+    }
+
+    window.onload = function () {
+        google.accounts.id.initialize({
+            client_id: "606421527144-ap1tbqffecjn3t5g74v7rnue1n89586p.apps.googleusercontent.com",
+            callback: handleCredentialResponse
+        });
+
+        google.accounts.id.renderButton(
+            document.getElementById("googleBtn"),
+            { theme: "outline", size: "large" }
+        );
+    }
+</script>
+
+<br>
+
+<!-- Facebook Login (optional) -->
+<a href="/auth/oauth/facebook">Login with Facebook</a>
+
+</body>
+</html>

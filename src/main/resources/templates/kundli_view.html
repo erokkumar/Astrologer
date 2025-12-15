@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:inline="javascript">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Kundli</title>
+
+    <link rel="stylesheet" th:href="@{/css/kundli.css}">
+</head>
+<body>
+
+<h1 class="title">Your Kundli</h1>
+
+<!-- PLANET TABLE -->
+<div class="card">
+    <h2>Planetary Positions</h2>
+    <table id="planetTable">
+        <thead>
+        <tr>
+            <th>Planet</th>
+            <th>Degree</th>
+            <th>Sign</th>
+            <th>Navamsa</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<!-- NORTH INDIAN DIAMOND CHART -->
+<div class="card">
+    <h2>North Indian Chart</h2>
+
+    <div class="diamond-chart">
+        <div class="box h12" id="H12"></div>
+        <div class="box h1 lagna" id="H1"></div>
+        <div class="box h2" id="H2"></div>
+
+        <div class="box h11" id="H11"></div>
+        <div class="center">KUNDLI</div>
+        <div class="box h3" id="H3"></div>
+
+        <div class="box h10" id="H10"></div>
+        <div class="box h9" id="H9"></div>
+        <div class="box h4" id="H4"></div>
+
+        <div class="box h8" id="H8"></div>
+        <div class="box h7" id="H7"></div>
+        <div class="box h6" id="H6"></div>
+        <div class="box h5" id="H5"></div>
+    </div>
+</div>
+
+
+<button class="pdf-btn" onclick="window.print()">Download PDF</button>
+
+<script th:inline="javascript">
+    const kundliData = JSON.parse(/*[[${kundliJson}]]*/ '{}');
+    console.log("Kundli Data:", kundliData);
+</script>
+<button onclick="window.print()">Download PDF</button>
+
+
+<script src="/js/kundli.js"></script>
+</body>
+</html>

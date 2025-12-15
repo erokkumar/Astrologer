@@ -1,0 +1,8 @@
+{
+  "kundli": {
+    "Planets": { "Sun": "Aries", "Moon": "Taurus", "Mars": "Gemini" },
+    "Houses": { "1": "Aries", "10": "Capricorn" }
+  },
+  "question": "How will my career be in the next year?",
+  "language": "English"
+}

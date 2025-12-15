@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Enter DOB</title>
+</head>
+
+<body>
+
+    <h2>We need your Date of Birth</h2>
+
+    <input type="date" id="dob">
+    <button onclick="saveDob()">Save</button>
+
+    <script>
+        function saveDob() {
+            const dob = document.getElementById("dob").value;
+
+            fetch("/user/me/dob", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + localStorage.getItem("token")
+                },
+                body: JSON.stringify({ dateOfBirth: dob })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.ok) {
+                        // Save new token
+                        localStorage.setItem("token", data.token);
+                        window.location.href = "/dashboard";
+                    } else {
+                        alert("Error saving DOB: " + (data.error || "Unknown error"));
+                    }
+                });
+        }
+    </script>
+
+</body>
+
+</html>

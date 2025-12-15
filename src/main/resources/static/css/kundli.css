@@ -1,0 +1,131 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f0ff;
+    padding: 30px;
+}
+
+.title {
+    text-align: center;
+    color: #4b2c83;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #4b2c83;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+/* =========================
+   NORTH INDIAN CHART (FIXED)
+========================= */
+
+.north-chart {
+    width: 360px;
+    height: 360px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 8px;
+}
+
+/* House box */
+.house {
+    border: 2px solid #555;
+    background: #fafafa;
+    border-radius: 8px;
+    text-align: center;
+    padding: 6px;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Lagna highlight */
+.lagna {
+    background: #ffe0b2;
+    border-color: #ff9800;
+}
+
+/* Diamond illusion (manual placement) */
+#H1  { grid-column: 2; grid-row: 1; }
+#H2  { grid-column: 3; grid-row: 2; }
+#H3  { grid-column: 4; grid-row: 3; }
+#H4  { grid-column: 3; grid-row: 4; }
+
+#H5  { grid-column: 2; grid-row: 4; }
+#H6  { grid-column: 1; grid-row: 3; }
+#H7  { grid-column: 1; grid-row: 2; }
+#H8  { grid-column: 2; grid-row: 3; }
+
+#H9  { grid-column: 3; grid-row: 3; }
+#H10 { grid-column: 2; grid-row: 2; }
+#H11 { grid-column: 4; grid-row: 2; }
+#H12 { grid-column: 3; grid-row: 1; }
+
+
+
+.pdf-btn {
+    display: block;
+    margin: 30px auto;
+    background: #4b2c83;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+}
+/* Planet hover effect */
+.house span {
+    display: inline-block;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.house span:hover {
+    transform: scale(1.15);
+}
+.lagna {
+  border: 2px solid #ff9800;
+  background: #fff3cd;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,152,0,.5); }
+  70% { box-shadow: 0 0 0 10px rgba(255,152,0,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,152,0,0); }
+}
+
+.planet-icon {
+    font-size: 18px;
+    margin-right: 6px;
+}
